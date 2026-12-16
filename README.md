@@ -1,4 +1,4 @@
-# MiroFish Mercado
+# Ilustre Pesquisa de Mercado
 
 **Projeto experimental de pesquisa de mercado com agentes de IA**, baseado no [MiroFish](https://github.com/666ghj/MiroFish).
 
@@ -6,8 +6,8 @@ A proposta é usar simulações para explorar como diferentes perfis de consumid
 
 ## Acesse
 
-- **Página do projeto:** https://DisneyMjr.github.io/MiroFish-Pesquisa-de-Mercado/
-- **Repositório:** https://github.com/DisneyMjr/MiroFish-Pesquisa-de-Mercado
+- **Página do projeto:** https://disneymjr.github.io/Ilustre-Pesquisa-de-Mercado/
+- **Repositório:** https://github.com/DisneyMjr/Ilustre-Pesquisa-de-Mercado
 - **Projeto original:** https://github.com/666ghj/MiroFish
 
 A página do projeto inclui um construtor de briefing. Ele organiza a pergunta, o público e os cenários em um prompt que você pode levar ao simulador.
@@ -16,7 +16,7 @@ A página do projeto inclui um construtor de briefing. Ele organiza a pergunta, 
 
 O GitHub Pages hospeda somente a página estática. O motor MiroFish precisa de um ambiente Python/Node ativo e de credenciais próprias para o modelo de IA e para o Zep. Para usar pelo GitHub, abra o projeto em um Codespace:
 
-1. Acesse [Abrir no GitHub Codespaces](https://codespaces.new/DisneyMjr/MiroFish-Pesquisa-de-Mercado).
+1. Acesse [Abrir no GitHub Codespaces](https://codespaces.new/DisneyMjr/Ilustre-Pesquisa-de-Mercado).
 2. Aguarde a preparação e, no terminal do Codespace, copie `.env.example` para `.env`.
 3. Preencha `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL_NAME` e `ZEP_API_KEY` com suas próprias credenciais. Não publique o arquivo `.env`.
 4. Execute `npm run dev`.
