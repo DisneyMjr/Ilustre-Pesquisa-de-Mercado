@@ -14,13 +14,14 @@ A página do projeto inclui um construtor de briefing. Ele organiza a pergunta, 
 
 ## Rodar o simulador
 
-O GitHub Pages hospeda somente a página estática. O motor MiroFish precisa de um ambiente Python/Node ativo e de credenciais próprias para o modelo de IA e para o Zep. Para usar pelo GitHub, abra o projeto em um Codespace:
+O GitHub Pages hospeda somente a página estática. O motor MiroFish precisa de um ambiente Python/Node ativo e de credenciais próprias para o modelo de IA e para o Zep. O projeto usa as variáveis `LLM_*` que o MiroFish já espera, apontadas por padrão ao endpoint NVIDIA NIM compatível com Chat Completions. Para usar pelo GitHub, abra o projeto em um Codespace:
 
 1. Acesse [Abrir no GitHub Codespaces](https://codespaces.new/DisneyMjr/Ilustre-Pesquisa-de-Mercado).
-2. Aguarde a preparação e, no terminal do Codespace, copie `.env.example` para `.env`.
-3. Preencha `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL_NAME` e `ZEP_API_KEY` com suas próprias credenciais. Não publique o arquivo `.env`.
-4. Execute `npm run dev`.
-5. Abra a porta 3000 para usar a interface do MiroFish.
+2. Aguarde a preparação e copie `.env.example` para `.env`.
+3. O projeto já vem com o endpoint NVIDIA NIM e o modelo `nvidia/nemotron-3-ultra-550b-a55b`. No GitHub, abra [Codespaces secrets](https://github.com/DisneyMjr/Ilustre-Pesquisa-de-Mercado/settings/secrets/codespaces) e cadastre `LLM_API_KEY` com uma chave NVIDIA nova. Adicione também `ZEP_API_KEY` como segredo.
+4. Se rodar localmente, preencha essas chaves somente no arquivo `.env`, que não deve ser publicado.
+5. Execute `npm run dev`.
+6. Abra a porta 3000 para usar a interface do MiroFish.
 
 Requisitos do projeto original: Node.js 18 ou superior, Python 3.11 ou 3.12 e uv. Consulte o [README original](https://github.com/666ghj/MiroFish#quick-start) se precisar de mais detalhes ou se os comandos mudarem upstream.
 
