@@ -6,7 +6,7 @@
       "version": "20"
     }
   },
-  "postCreateCommand": "npm run setup:all",
+  "postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH=\"$HOME/.local/bin:$PATH\" && npm run setup:all",
   "forwardPorts": [3000, 5001],
   "portsAttributes": {
     "3000": {
