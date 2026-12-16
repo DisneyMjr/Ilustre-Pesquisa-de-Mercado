@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="Prepare estudos de mercado e simule decisões de consumidores com MiroFish.">
+  <title>MiroFish Mercado — Decida com mais contexto</title>
+  <style>
+    :root{color-scheme:light;--ink:#151714;--muted:#72766e;--line:#e5e8e1;--paper:#f6f7f3;--white:#fff;--lime:#d8ff55;--green:#3c5e26;--shadow:0 24px 80px #20241b12}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .shell{max-width:1180px;margin:auto;padding:0 28px}.topbar{height:74px;border-bottom:1px solid var(--line);background:#f6f7f3eF;display:flex;align-items:center;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+    .nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:750;letter-spacing:-.04em;font-size:18px}.mark{width:30px;height:30px;border-radius:10px;background:var(--ink);display:grid;place-items:center;color:var(--lime);font-weight:800;font-size:17px}
+    .navlinks{display:flex;gap:25px;align-items:center;color:#5b6057;font-size:13px}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--ink)}.nav-cta,.button{border:0;border-radius:999px;background:var(--ink);color:white;padding:12px 18px;text-decoration:none;font-size:13px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .18s,background .18s}.nav-cta:hover,.button:hover{transform:translateY(-2px);background:#33382f}.button.lime{background:var(--lime);color:var(--ink)}.button.lime:hover{background:#c8f040}
+    .hero{padding:84px 0 64px;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--green);font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.12em}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#7eaa44}.hero h1{font-size:clamp(42px,6vw,72px);line-height:.99;letter-spacing:-.065em;margin:20px 0 20px;max-width:670px}.hero h1 span{color:#70834a}.hero p{font-size:17px;color:#666c62;max-width:540px;margin:0 0 27px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.quiet-link{font-size:13px;color:#5d625a;text-decoration:none;padding:10px}
+    .visual{background:#e8eddf;border-radius:24px;min-height:350px;padding:22px;position:relative;overflow:hidden}.visual:before{content:"";position:absolute;width:270px;height:270px;background:#d8ff55;border-radius:50%;top:-125px;right:-54px;opacity:.8}.board{background:#fff;border:1px solid #e2e7dc;border-radius:16px;padding:20px;position:relative;box-shadow:var(--shadow)}.board-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.board-title{font-size:13px;font-weight:700}.pill{font-size:10px;color:#47672f;background:#edf4e5;border-radius:999px;padding:5px 9px}.mini-label{font-size:10px;letter-spacing:.08em;color:#868b80;text-transform:uppercase}.question{font-size:19px;line-height:1.3;font-weight:660;letter-spacing:-.03em;margin:8px 0 18px}.barrow{display:grid;grid-template-columns:105px 1fr 34px;gap:10px;align-items:center;font-size:11px;margin:12px 0;color:#555b52}.track{height:7px;background:#eef0eb;border-radius:5px;overflow:hidden}.fill{height:100%;border-radius:5px;background:#839b58}.fill.two{background:#bdc994}.fill.three{background:#d7dfc5}.footnote{border-top:1px solid var(--line);margin-top:19px;padding-top:13px;color:#8a8e84;font-size:10px}.float-note{position:absolute;bottom:24px;right:11px;border-radius:14px;background:var(--ink);color:white;padding:13px 15px;box-shadow:var(--shadow);font-size:11px}.float-note strong{display:block;color:var(--lime);font-size:14px}
+    .strip{display:flex;gap:38px;align-items:center;flex-wrap:wrap;padding:0 0 54px;color:#858a80;font-size:11px}.strip strong{color:#5f655a;font-weight:650}.strip span{display:flex;gap:8px;align-items:center}.strip i{width:5px;height:5px;border-radius:50%;background:#a6ae97}
+    .section{padding:68px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:30px}.section h2{font-size:clamp(28px,4vw,43px);letter-spacing:-.05em;line-height:1.08;margin:12px 0 0;max-width:550px}.section-head p{color:var(--muted);max-width:380px;margin:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;min-height:177px}.number{font-size:11px;color:#83915f;font-weight:750;letter-spacing:.1em}.card h3{font-size:17px;letter-spacing:-.025em;margin:26px 0 7px}.card p{font-size:13px;color:var(--muted);margin:0}
+    .builder{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;align-items:start}.builder-intro{position:sticky;top:105px}.builder-intro p{color:var(--muted);max-width:370px}.tip{border-left:2px solid #bdd57a;padding-left:13px;color:#73796d;font-size:12px;margin-top:26px}.form{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}.field{margin:0 0 17px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 7px}.field small{display:block;font-size:11px;color:#858a80;margin-top:5px}.field input,.field textarea,.field select{width:100%;border:1px solid #e2e6dd;background:#fbfcf9;border-radius:10px;padding:11px 12px;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#95ad68;box-shadow:0 0 0 3px #e5efd7}.field textarea{min-height:83px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #e2e6dd;background:#fbfcf9;color:#535a4e;border-radius:999px;padding:8px 12px;font-size:11px}.chip[aria-pressed="true"]{border-color:#95ad68;background:#edf4e5;color:#30481e}.form-actions{display:flex;gap:10px;flex-wrap:wrap}.output{display:none;margin-top:20px;background:#f5f7f1;border:1px solid #e1e7d9;border-radius:13px;padding:16px}.output.visible{display:block}.output-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:12px;font-weight:700}.output pre{white-space:pre-wrap;max-height:390px;overflow:auto;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#464d40;margin:0}.small-button{border:1px solid #dfe4d7;background:#fff;border-radius:8px;padding:7px 10px;font-size:11px}
+    .notice{display:flex;gap:14px;align-items:flex-start;background:#edf1e8;border-radius:14px;padding:18px;color:#50584a;font-size:12px}.notice b{display:block;margin-bottom:3px;color:var(--ink)}.notice-mark{font-size:18px}.footer{padding:30px 0 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#858a80;font-size:11px}.footer a{color:#5e6657}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:32px;padding-top:58px}.visual{min-height:320px}.section-head{align-items:start;flex-direction:column}.builder{grid-template-columns:1fr}.builder-intro{position:static}.navlinks{gap:12px}.grid3{grid-template-columns:1fr}.card{min-height:140px}.card h3{margin-top:16px}}
+    @media(max-width:520px){.shell{padding:0 17px}.topbar{height:63px}.navlinks a:not(.nav-cta){display:none}.hero h1{font-size:46px}.hero p{font-size:15px}.visual{padding:13px;min-height:300px}.board{padding:15px}.barrow{grid-template-columns:83px 1fr 27px;font-size:10px}.float-note{bottom:12px;right:4px}.two{grid-template-columns:1fr}.form{padding:18px}.section{padding:52px 0}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="shell nav" aria-label="Navegação principal">
+      <a class="brand" href="#" aria-label="MiroFish Mercado, início"><span class="mark">m</span> mirofish <span style="font-weight:450;color:#73796d">mercado</span></a>
+      <div class="navlinks"><a href="#como-funciona">Como funciona</a><a href="#briefing">Criar estudo</a><a class="nav-cta" href="https://codespaces.new/DisneyMjr/MiroFish-Pesquisa-de-Mercado" target="_blank" rel="noreferrer">Abrir simulador ↗</a></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div>
+        <div class="eyebrow">Pesquisa de mercado com agentes de IA</div>
+        <h1>Teste a ideia antes de <span>pôr na rua.</span></h1>
+        <p>Monte um estudo, compare públicos e explore cenários de preço, produto e comunicação com uma simulação baseada no MiroFish.</p>
+        <div class="actions"><a class="button lime" href="#briefing">Montar meu estudo <span aria-hidden="true">↘</span></a><a class="quiet-link" href="#como-funciona">Entenda em 1 minuto</a></div>
+      </div>
+      <div class="visual" aria-label="Exemplo visual de comparação de cenários">
+        <div class="board">
+          <div class="board-head"><span class="board-title">Estudo de conceito · exemplo</span><span class="pill">SIMULAÇÃO ILUSTRATIVA</span></div>
+          <div class="mini-label">Pergunta de pesquisa</div>
+          <div class="question">Qual oferta desperta mais interesse em quem compra aço na região?</div>
+          <div class="mini-label">Preferência simulada por oferta</div>
+          <div class="barrow"><span>Entrega rápida</span><div class="track"><div class="fill" style="width:72%"></div></div><b>72%</b></div>
+          <div class="barrow"><span>Desconto no pix</span><div class="track"><div class="fill two" style="width:56%"></div></div><b>56%</b></div>
+          <div class="barrow"><span>Parcelamento</span><div class="track"><div class="fill three" style="width:39%"></div></div><b>39%</b></div>
+          <div class="footnote">Números fictícios para demonstrar a interface. Não são resultado de pesquisa real.</div>
+        </div>
+        <div class="float-note"><strong>Uma decisão</strong> vários cenários para explorar</div>
+      </div>
+    </section>
+
+    <div class="shell strip" aria-label="Tipos de estudo">
+      <strong>Explore decisões como</strong><span><i></i>Preço e oferta</span><span><i></i>Produto e conceito</span><span><i></i>Público e segmento</span><span><i></i>Comunicação e campanha</span>
+    </div>
+
+    <section class="section" id="como-funciona">
+      <div class="shell">
+        <div class="section-head"><div><div class="eyebrow">Do desafio à próxima decisão</div><h2>Uma pergunta clara muda o estudo inteiro.</h2></div><p>Organize o que você quer descobrir. Depois, use o briefing na simulação do MiroFish.</p></div>
+        <div class="grid3">
+          <article class="card"><span class="number">01 / DEFINA</span><h3>O que está em jogo?</h3><p>Descreva o produto, a decisão que precisa tomar e o que seria um bom resultado.</p></article>
+          <article class="card"><span class="number">02 / COMPARE</span><h3>Quem precisa responder?</h3><p>Separe públicos, regiões e cenários para entender como as respostas podem mudar.</p></article>
+          <article class="card"><span class="number">03 / EXPLORE</span><h3>Veja razões e diferenças.</h3><p>Rode a simulação, investigue as respostas e use os achados como hipótese para validar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="briefing">
+      <div class="shell builder">
+        <div class="builder-intro"><div class="eyebrow">Comece por aqui</div><h2>Monte o briefing do seu estudo.</h2><p>Preencha o essencial. A página organiza as informações em um prompt pronto para levar ao MiroFish.</p><div class="tip">Este construtor prepara o estudo. Para executar agentes e receber resultados, abra o simulador e configure as chaves de IA no ambiente do projeto.</div></div>
+        <form class="form" id="study-form">
+          <div class="field"><label for="decision">O que você precisa decidir?</label><input id="decision" required placeholder="Ex.: Qual preço lançar para a nova linha?"></div>
+          <div class="field"><label for="product">Produto, serviço ou ideia</label><textarea id="product" required placeholder="Conte o que é, para quem serve e como funciona."></textarea></div>
+          <div class="two">
+            <div class="field"><label for="audience">Público que quer entender</label><input id="audience" required placeholder="Ex.: serralheiros e pequenas oficinas"></div>
+            <div class="field"><label for="region">Região</label><input id="region" placeholder="Ex.: Centro-Oeste de Minas Gerais"></div>
+          </div>
+          <div class="field"><label>O que quer comparar?</label><div class="chips" role="group" aria-label="Cenários de pesquisa"><button class="chip" type="button" aria-pressed="true">Preço</button><button class="chip" type="button" aria-pressed="false">Oferta</button><button class="chip" type="button" aria-pressed="false">Produto</button><button class="chip" type="button" aria-pressed="false">Comunicação</button><button class="chip" type="button" aria-pressed="false">Concorrente</button></div></div>
+          <div class="field"><label for="scenarios">Cenários ou opções que deseja testar</label><textarea id="scenarios" placeholder="Uma opção por linha. Ex.:&#10;Preço atual&#10;Desconto de 5% no Pix&#10;Entrega grátis acima de R$ 500"></textarea><small>Inclua valores ou condições concretas quando tiver.</small></div>
+          <div class="field"><label for="context">Contexto que pode influenciar as respostas</label><textarea id="context" placeholder="Ex.: sazonalidade, perfil de compra, concorrentes, dados ou pesquisas já existentes."></textarea></div>
+          <div class="form-actions"><button class="button" type="submit">Gerar briefing ↗</button><button class="small-button" type="reset">Limpar</button></div>
+          <div class="output" id="output" aria-live="polite"><div class="output-head"><span>Briefing pronto para usar</span><div><button class="small-button" id="copy" type="button">Copiar</button> <button class="small-button" id="download" type="button">Baixar .md</button></div></div><pre id="brief"></pre></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="notice"><span class="notice-mark" aria-hidden="true">ⓘ</span><div><b>Simulação é uma hipótese, não uma pesquisa com clientes reais.</b>As respostas geradas por IA ajudam a explorar possibilidades e formular perguntas melhores. Valide decisões importantes com dados próprios, entrevistas ou pesquisas reais. Os percentuais do exemplo visual acima são fictícios.</div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>MiroFish Mercado · Projeto comunitário baseado no <a href="https://github.com/666ghj/MiroFish" target="_blank" rel="noreferrer">MiroFish</a>.</span><span><a href="https://github.com/DisneyMjr/MiroFish-Pesquisa-de-Mercado" target="_blank" rel="noreferrer">Código no GitHub</a> · Licença AGPL-3.0</span></footer>
+  <script>
+    const form=document.querySelector("#study-form"), output=document.querySelector("#output"), brief=document.querySelector("#brief");
+    const selected=()=>[...document.querySelectorAll(".chip[aria-pressed='true']")].map(x=>x.textContent.trim());
+    document.querySelectorAll(".chip").forEach(chip=>chip.addEventListener("click",()=>chip.setAttribute("aria-pressed",chip.getAttribute("aria-pressed")!=="true")));
+    form.addEventListener("submit",event=>{event.preventDefault();const val=id=>document.getElementById(id).value.trim()||"Não informado";const options=val("scenarios").split("\n").map(x=>x.trim()).filter(Boolean);const text=["# Briefing de pesquisa de mercado","","## Decisão que preciso tomar",val("decision"),"","## Produto ou ideia",val("product"),"","## Público",val("audience"),"","## Região",val("region"),"","## Variáveis a comparar",selected().length?selected().map(x=>"- "+x).join("\n"):"- Não especificadas","","## Cenários",options.length?options.map((x,i)=>(i+1)+". "+x).join("\n"):"Defina pelo menos duas opções comparáveis.","","## Contexto adicional",val("context"),"","## Instruções para a simulação","Use os materiais e informações fornecidos como contexto. Modele perfis distintos dentro do público definido e peça que cada agente explique os fatores que influenciam sua resposta. Compare os cenários por segmento, destaque razões a favor e contra, incertezas, dados ausentes e quais hipóteses precisam ser validadas com pessoas reais. Não apresente as respostas simuladas como pesquisa representativa nem invente fontes ou dados observados.","","## Saída esperada","1. Resumo dos principais sinais por cenário.\n2. Diferenças entre segmentos e justificativas.\n3. Objeções, barreiras e fatores de decisão.\n4. Limitações da simulação e perguntas para validar com clientes reais."].join("\n");brief.textContent=text;output.classList.add("visible");output.scrollIntoView({behavior:"smooth",block:"nearest"})});
+    document.querySelector("#copy").addEventListener("click",async()=>{await navigator.clipboard.writeText(brief.textContent);document.querySelector("#copy").textContent="Copiado ✓";setTimeout(()=>document.querySelector("#copy").textContent="Copiar",1600)});
+    document.querySelector("#download").addEventListener("click",()=>{const file=new Blob([brief.textContent],{type:"text/markdown;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download="briefing-pesquisa-mercado.md";a.click();URL.revokeObjectURL(a.href)});
+    form.addEventListener("reset",()=>{output.classList.remove("visible");document.querySelectorAll(".chip").forEach((chip,i)=>chip.setAttribute("aria-pressed",i===0?"true":"false"))});
+  </script>
+</body>
+</html>
