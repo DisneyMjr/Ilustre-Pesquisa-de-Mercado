@@ -23,13 +23,13 @@ jobs:
       - name: Preserve built installer
         uses: actions/upload-artifact@v4
         with:
-          name: Ilustre-Setup-1.0.3
-          path: dist/Ilustre-Setup-1.0.3.exe
+          name: Ilustre-Setup-1.0.4
+          path: dist/Ilustre-Setup-1.0.4.exe
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.3
+          tag_name: v1.0.4
           target_commitish: main
-          name: Ilustre Pesquisa de Mercado v1.0.3
+          name: Ilustre Pesquisa de Mercado v1.0.4
           generate_release_notes: true
-          files: dist/Ilustre-Setup-1.0.3.exe
+          files: dist/Ilustre-Setup-1.0.4.exe
