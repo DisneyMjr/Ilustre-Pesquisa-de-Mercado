@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10110f">
-  <meta name="description" content="Ilustre Pesquisa de Mercado: explore decisões de consumidores com simulações baseadas no MiroFish.">
+  <meta name="description" content="Ilustre Pesquisa de Mercado: explore decisões de consumidores com simulações de perfis de compradores.">
   <title>Ilustre Pesquisa de Mercado — Decida com mais contexto</title>
   <style>
     :root{color-scheme:light;--ink:#151714;--muted:#72766e;--line:#e5e8e1;--paper:#f6f7f3;--white:#fff;--lime:#d8ff55;--green:#3c5e26;--shadow:0 24px 80px #20241b12}
@@ -36,7 +36,7 @@
       <div>
         <div class="eyebrow">Pesquisa de mercado com agentes de IA</div>
         <h1>Teste a ideia antes de <span>pôr na rua.</span></h1>
-        <p>Monte um estudo, compare públicos e explore cenários de preço, produto e comunicação com uma simulação baseada no MiroFish.</p>
+        <p>Monte um estudo, compare públicos e explore cenários de preço, produto e comunicação com simulações de perfis de compradores.</p>
         <div class="actions"><a class="button lime" href="#briefing">Montar meu estudo <span aria-hidden="true">↘</span></a><a class="quiet-link" href="#como-funciona">Entenda em 1 minuto</a></div>
       </div>
       <div class="visual" aria-label="Exemplo visual de comparação de cenários">
@@ -60,7 +60,7 @@
 
     <section class="section" id="como-funciona">
       <div class="shell">
-        <div class="section-head"><div><div class="eyebrow">Do desafio à próxima decisão</div><h2>Uma pergunta clara muda o estudo inteiro.</h2></div><p>Organize o que você quer descobrir. Depois, use o briefing na simulação do MiroFish.</p></div>
+        <div class="section-head"><div><div class="eyebrow">Do desafio à próxima decisão</div><h2>Uma pergunta clara muda o estudo inteiro.</h2></div><p>Organize o que você quer descobrir. Depois, use o briefing na simulação do Ilustre.</p></div>
         <div class="grid3">
           <article class="card"><span class="number">01 / DEFINA</span><h3>O que está em jogo?</h3><p>Descreva o produto, a decisão que precisa tomar e o que seria um bom resultado.</p></article>
           <article class="card"><span class="number">02 / COMPARE</span><h3>Quem precisa responder?</h3><p>Separe públicos, regiões e cenários para entender como as respostas podem mudar.</p></article>
@@ -71,7 +71,7 @@
 
     <section class="section" id="briefing">
       <div class="shell builder">
-        <div class="builder-intro"><div class="eyebrow">Comece por aqui</div><h2>Monte o briefing do seu estudo.</h2><p>Preencha o essencial. A página organiza as informações em um prompt pronto para levar ao MiroFish.</p><div class="tip">Este construtor prepara o estudo. Para executar agentes e receber resultados, abra o simulador e configure as chaves de IA no ambiente do projeto.</div></div>
+        <div class="builder-intro"><div class="eyebrow">Comece por aqui</div><h2>Monte o briefing do seu estudo.</h2><p>Preencha o essencial. A página organiza as informações em um prompt pronto para usar no Ilustre.</p><div class="tip">Este construtor prepara o estudo. Para executar agentes e receber resultados, abra o simulador e configure as chaves de IA no ambiente do projeto.</div></div>
         <form class="form" id="study-form">
           <div class="field"><label for="decision">O que você precisa decidir?</label><input id="decision" required placeholder="Ex.: Qual preço lançar para a nova linha?"></div>
           <div class="field"><label for="product">Produto, serviço ou ideia</label><textarea id="product" required placeholder="Conte o que é, para quem serve e como funciona."></textarea></div>
@@ -94,7 +94,7 @@
       </div>
     </section>
   </main>
-  <footer class="shell footer"><span>Ilustre Pesquisa de Mercado · Projeto comunitário baseado no <a href="https://github.com/666ghj/MiroFish" target="_blank" rel="noreferrer">MiroFish</a>.</span><span><a href="https://github.com/DisneyMjr/Ilustre-Pesquisa-de-Mercado" target="_blank" rel="noreferrer">Código no GitHub</a> · Licença AGPL-3.0</span></footer>
+  <footer class="shell footer"><span>Ilustre Pesquisa de Mercado · Projeto comunitário baseado no <a href="CREDITOS-E-LICENCA.md" target="_blank" rel="noreferrer">MiroFish</a>.</span><span><a href="https://github.com/DisneyMjr/Ilustre-Pesquisa-de-Mercado" target="_blank" rel="noreferrer">Código no GitHub</a> · Licença AGPL-3.0</span></footer>
   <script>
     const form=document.querySelector("#study-form"), output=document.querySelector("#output"), brief=document.querySelector("#brief");
     const selected=()=>[...document.querySelectorAll(".chip[aria-pressed='true']")].map(x=>x.textContent.trim());
