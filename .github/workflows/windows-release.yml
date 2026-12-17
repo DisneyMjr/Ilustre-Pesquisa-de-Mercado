@@ -20,6 +20,11 @@ jobs:
       - name: Build installer
         shell: cmd
         run: iscc installer\Ilustre.iss
+      - name: Preserve built installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ilustre-Setup-1.0.3
+          path: dist/Ilustre-Setup-1.0.3.exe
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
