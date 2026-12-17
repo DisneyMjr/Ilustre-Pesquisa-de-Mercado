@@ -1,0 +1,30 @@
+name: Windows Release
+
+on:
+  push:
+    branches:
+      - 'release/v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+      - name: Build installer
+        shell: cmd
+        run: iscc installer\Ilustre.iss
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          target_commitish: main
+          name: Ilustre Pesquisa de Mercado v1.0.0
+          generate_release_notes: true
+          files: dist/Ilustre-Setup-1.0.0.exe
