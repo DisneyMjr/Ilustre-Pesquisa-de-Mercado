@@ -27,17 +27,41 @@ try {
     }
 
     $NodeExe = Join-Path $NodeDir 'node.exe'
+    $SystemNode = Get-Command node.exe -ErrorAction SilentlyContinue
+    if (-not (Test-Path $NodeExe) -and $SystemNode) {
+        $NodeExe = $SystemNode.Source
+        $NodeDir = Split-Path -Parent $NodeExe
+        Write-Host "Usando Node.js já instalado."
+    }
+
     if (-not (Test-Path $NodeExe)) {
         Write-Host 'Baixando Node.js LTS oficial...'
-        $release = (Invoke-RestMethod 'https://nodejs.org/dist/index.json' | Where-Object { $_.version -like 'v22.*' -and $_.files -contains 'win-x64-zip' } | Select-Object -First 1).version
-        if (-not $release) { throw 'Não foi possível localizar o Node.js LTS.' }
-        $zip = Join-Path $RuntimeDir 'node.zip'
-        Invoke-WebRequest "https://nodejs.org/dist/$release/node-$release-win-x64.zip" -OutFile $zip
-        $unpack = Join-Path $RuntimeDir 'node-unpack'
-        Expand-Archive -Force $zip $unpack
-        $folder = Get-ChildItem $unpack -Directory | Select-Object -First 1
-        Copy-Item (Join-Path $folder.FullName '*') $NodeDir -Recurse -Force
-        Remove-Item $zip, $unpack -Recurse -Force
+        try {
+            $headers = @{ 'User-Agent' = 'Ilustre-Market-Research-Installer' }
+            $release = (Invoke-RestMethod 'https://nodejs.org/dist/index.json' -Headers $headers -ErrorAction Stop | Where-Object { $_.version -like 'v22.*' -and $_.files -contains 'win-x64-zip' } | Select-Object -First 1).version
+            if (-not $release) { throw 'A versão LTS não foi encontrada.' }
+            $zip = Join-Path $RuntimeDir 'node.zip'
+            Invoke-WebRequest "https://nodejs.org/dist/$release/node-$release-win-x64.zip" -Headers $headers -OutFile $zip -ErrorAction Stop
+            $unpack = Join-Path $RuntimeDir 'node-unpack'
+            Expand-Archive -Force $zip $unpack
+            $folder = Get-ChildItem $unpack -Directory | Select-Object -First 1
+            Copy-Item (Join-Path $folder.FullName '*') $NodeDir -Recurse -Force
+            Remove-Item $zip, $unpack -Recurse -Force
+        }
+        catch {
+            Write-Host 'O download direto do Node.js falhou. Tentando instalar pelo Windows Package Manager...' -ForegroundColor Yellow
+            $winget = Get-Command winget.exe -ErrorAction SilentlyContinue
+            if (-not $winget) { throw 'Não foi possível baixar o Node.js e o winget não está disponível. Instale Node.js LTS e execute este atalho novamente.' }
+            & $winget.Source install --id OpenJS.NodeJS.LTS --exact --silent --accept-package-agreements --accept-source-agreements
+            if ($LASTEXITCODE -ne 0) { throw 'A instalação do Node.js pelo winget falhou.' }
+            $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+            $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+            $env:Path = "$machinePath;$userPath;$env:Path"
+            $SystemNode = Get-Command node.exe -ErrorAction SilentlyContinue
+            if (-not $SystemNode) { throw 'Node.js foi instalado, mas não apareceu no PATH. Feche e abra o Ilustre novamente.' }
+            $NodeExe = $SystemNode.Source
+            $NodeDir = Split-Path -Parent $NodeExe
+        }
     }
     $env:Path = "$NodeDir;$env:Path"
 
