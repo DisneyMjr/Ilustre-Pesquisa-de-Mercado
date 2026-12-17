@@ -26,29 +26,29 @@
     "files": "个文件"
   },
   "meta": {
-    "title": "MiroFish - 预测万物",
-    "description": "MiroFish - 社交媒体舆论模拟系统"
+    "title": "Ilustre 市场研究模拟",
+    "description": "Ilustre 市场研究与情景模拟"
   },
   "nav": {
     "visitGithub": "访问我们的Github主页"
   },
   "home": {
-    "tagline": "简洁通用的群体智能引擎",
+    "tagline": "AI 市场研究与场景模拟",
     "version": "/ v0.1-预览版",
-    "heroTitle1": "上传任意报告",
-    "heroTitle2": "即刻推演未来",
+    "heroTitle1": "探索市场场景",
+    "heroTitle2": "理解消费者反应",
     "heroDesc": "即使只有一段文字，{brand} 也能基于其中的现实种子，全自动生成与之对应的至多{agentScale}构成的平行世界。通过上帝视角注入变量，在复杂的群体交互中寻找动态环境下的{optimalSolution}",
-    "heroDescBrand": "MiroFish",
-    "heroDescAgentScale": "百万级Agent",
+    "heroDescBrand": "Ilustre",
+    "heroDescAgentScale": "模拟消费者群体",
     "heroDescOptimalSolution": "\"局部最优解\"",
-    "slogan": "让未来在 Agent 群中预演，让决策在百战后胜出",
+    "slogan": "模拟场景，用真实客户验证决策。",
     "systemStatus": "系统状态",
     "systemReady": "准备就绪",
     "systemReadyDesc": "预测引擎待命中，可上传多份非结构化数据以初始化模拟序列",
-    "metricLowCost": "低成本",
-    "metricLowCostDesc": "常规模拟平均5$/次",
-    "metricHighAvail": "高可用",
-    "metricHighAvailDesc": "最多百万级Agent模拟",
+    "metricLowCost": "场景比较",
+    "metricLowCostDesc": "比较价格、优惠和传播",
+    "metricHighAvail": "细分视角",
+    "metricHighAvailDesc": "了解原因、疑问和异议",
     "workflowSequence": "工作流序列",
     "step01Title": "图谱构建",
     "step01Desc": "现实种子提取 & 个体与群体记忆注入 & GraphRAG构建",
@@ -67,15 +67,21 @@
     "inputParams": "输入参数",
     "simulationPrompt": ">_ 02 / 模拟提示词",
     "promptPlaceholder": "// 用自然语言输入模拟或预测需求（例.武大若发布撤销肖某处分的公告，会引发什么舆情走向）",
-    "engineBadge": "引擎: MiroFish-V1.0",
-    "startEngine": "启动引擎",
+    "engineBadge": "Ilustre · 市场模拟",
+    "startEngine": "开始市场模拟",
     "initializing": "初始化中..."
   },
   "main": {
     "layoutGraph": "图谱",
     "layoutSplit": "双栏",
     "layoutWorkbench": "工作台",
-    "stepNames": ["图谱构建", "环境搭建", "开始模拟", "报告生成", "深度互动"]
+    "stepNames": [
+      "图谱构建",
+      "环境搭建",
+      "开始模拟",
+      "报告生成",
+      "深度互动"
+    ]
   },
   "step1": {
     "ontologyGeneration": "本体生成",
