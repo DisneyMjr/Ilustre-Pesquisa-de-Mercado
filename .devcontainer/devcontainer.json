@@ -1,5 +1,5 @@
 {
-  "name": "MiroFish Mercado",
+  "name": "Ilustre Pesquisa de Mercado",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
@@ -10,11 +10,11 @@
   "forwardPorts": [3000, 5001],
   "portsAttributes": {
     "3000": {
-      "label": "Interface MiroFish",
+      "label": "Ilustre Pesquisa de Mercado",
       "onAutoForward": "openBrowser"
     },
     "5001": {
-      "label": "API MiroFish",
+      "label": "API Ilustre",
       "onAutoForward": "notify"
     }
   },
