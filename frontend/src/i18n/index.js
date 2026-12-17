@@ -14,7 +14,7 @@ for (const path in localeFiles) {
   }
 }
 
-const savedLocale = localStorage.getItem('locale') || 'en'
+const savedLocale = localStorage.getItem('locale') || 'pt'
 
 const i18n = createI18n({
   legacy: false,
