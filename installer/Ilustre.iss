@@ -1,5 +1,5 @@
 #define AppName "Ilustre Pesquisa de Mercado"
-#define AppVersion "1.0.1"
+#define AppVersion "1.0.2"
 #define AppPublisher "Ilustre"
 
 [Setup]
@@ -23,7 +23,7 @@ LicenseFile=..\LICENSE
 Name: "desktopicon"; Description: "Criar atalho na área de trabalho"; GroupDescription: "Atalhos:"; Flags: unchecked
 
 [Files]
-Source: "..\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion; Excludes: ".git\*,node_modules\*,frontend\node_modules\*,backend\.venv\*,.uv-cache\*,.env,dist\*,*.pyc,*.log,__pycache__\*"
+Source: "..\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion; Excludes: ".git\*;node_modules\*;frontend\node_modules\*;backend\.venv\*;.uv-cache\*;.env;dist\*;*.pyc;*.log;__pycache__\*"
 
 [Icons]
 Name: "{group}\Ilustre Pesquisa de Mercado"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\installer\start.ps1"""; WorkingDir: "{app}"
