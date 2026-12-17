@@ -1,6 +1,6 @@
 {
   "name": "ilustre-pesquisa-de-mercado",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Pesquisa de mercado e simulação de cenários com agentes de IA.",
   "scripts": {
     "setup": "npm install && cd frontend && npm install",
