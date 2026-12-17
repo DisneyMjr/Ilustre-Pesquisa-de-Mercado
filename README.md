@@ -1,44 +1,34 @@
 # Ilustre Pesquisa de Mercado
 
-**Projeto experimental de pesquisa de mercado com agentes de IA**, baseado no [MiroFish](https://github.com/666ghj/MiroFish).
+O Ilustre ajuda a explorar decisões de mercado criando perfis simulados de compradores e comparando como podem reagir a produtos, preços, ofertas e comunicação.
 
-A proposta é usar simulações para explorar como diferentes perfis de consumidores podem reagir a produtos, preços, ofertas e campanhas. O projeto parte do motor multiagente do MiroFish e acrescenta uma experiência de pesquisa voltada ao mercado brasileiro.
+A ferramenta organiza estudos em cinco etapas: carregar materiais, montar os perfis, definir cenários, executar a simulação e analisar o relatório. Os agentes representam hipóteses geradas por IA. Os resultados não são entrevistas, dados observados nem previsões garantidas; valide os sinais com clientes reais.
 
 ## Acesse
 
-- **Página do projeto:** https://disneymjr.github.io/Ilustre-Pesquisa-de-Mercado/
-- **Repositório:** https://github.com/DisneyMjr/Ilustre-Pesquisa-de-Mercado
-- **Projeto original:** https://github.com/666ghj/MiroFish
+- Página de briefing: https://disneymjr.github.io/Ilustre-Pesquisa-de-Mercado/
+- Repositório: https://github.com/DisneyMjr/Ilustre-Pesquisa-de-Mercado
+- Avisos legais e licença: [CREDITOS-E-LICENCA.md](CREDITOS-E-LICENCA.md)
 
-A página do projeto inclui um construtor de briefing. Ele organiza a pergunta, o público e os cenários em um prompt que você pode levar ao simulador.
+## Windows
 
-## Rodar o simulador
+Baixe o instalador na área [Releases](https://github.com/DisneyMjr/Ilustre-Pesquisa-de-Mercado/releases). Na primeira execução, o assistente instala as dependências locais e abre o arquivo .env para você configurar suas credenciais. O endpoint e o modelo NVIDIA já vêm como padrão. O projeto não inclui chaves de API.
 
-O GitHub Pages hospeda somente a página estática. O motor MiroFish precisa de um ambiente Python/Node ativo e de credenciais próprias para o modelo de IA e para o Zep. O projeto usa as variáveis `LLM_*` que o MiroFish já espera, apontadas por padrão ao endpoint NVIDIA NIM compatível com Chat Completions. Para usar pelo GitHub, abra o projeto em um Codespace:
+São necessárias uma chave NVIDIA NIM em LLM_API_KEY e uma chave Zep em ZEP_API_KEY. Guarde-as somente no arquivo .env local e nunca as envie ao GitHub. A chave NVIDIA compartilhada anteriormente deve ser revogada e substituída por uma nova.
 
-1. Acesse [Abrir no GitHub Codespaces](https://codespaces.new/DisneyMjr/Ilustre-Pesquisa-de-Mercado).
-2. Aguarde a preparação e copie `.env.example` para `.env`.
-3. O projeto já vem com o endpoint NVIDIA NIM e o modelo `nvidia/nemotron-3-ultra-550b-a55b`. No GitHub, abra [Codespaces secrets](https://github.com/DisneyMjr/Ilustre-Pesquisa-de-Mercado/settings/secrets/codespaces) e cadastre `LLM_API_KEY` com uma chave NVIDIA nova. Adicione também `ZEP_API_KEY` como segredo.
-4. Se rodar localmente, preencha essas chaves somente no arquivo `.env`, que não deve ser publicado.
-5. Execute `npm run dev`.
-6. Abra a porta 3000 para usar a interface do MiroFish.
+## Executar pelo código-fonte
 
-Requisitos do projeto original: Node.js 18 ou superior, Python 3.11 ou 3.12 e uv. Consulte o [README original](https://github.com/666ghj/MiroFish#quick-start) se precisar de mais detalhes ou se os comandos mudarem upstream.
+Requisitos: Node.js 18 ou superior, Python 3.11 ou superior e uv.
 
-## Fluxo de um estudo
+1. Copie .env.example para .env.
+2. Preencha LLM_API_KEY e ZEP_API_KEY localmente.
+3. Execute npm run setup:all.
+4. Execute npm run dev e abra http://localhost:3000.
 
-1. Escreva a decisão que precisa tomar.
-2. Descreva o produto ou serviço e o público.
-3. Escolha as variáveis e cenários que quer comparar.
-4. Gere o briefing na página e use-o como material de entrada e instrução no MiroFish.
-5. Compare respostas por segmento e valide sinais importantes com clientes reais.
+O GitHub Pages hospeda apenas a página estática de briefing. Para executar agentes e gerar relatórios, use o aplicativo local ou o Codespaces.
 
-## Limites de interpretação
+## Pesquisa de telhas sanduíche
 
-Uma simulação com IA não equivale a uma amostra de consumidores entrevistados e não garante previsão de vendas. Trate os resultados como hipóteses exploratórias. Não insira dados pessoais ou confidenciais em serviços de IA sem avaliar a política do provedor.
+O briefing de exemplo sobre telhas sanduíche para serralheiros e construtores no Centro-Oeste de Minas está disponível na página de briefing. Ele compara preço, oferta, produto, comunicação e concorrência. Trate a simulação como exploração de hipóteses, não como resultado representativo.
 
-## Licença e créditos
-
-Este repositório é um fork do MiroFish e mantém a licença **GNU AGPL-3.0** do projeto original. Alterações distribuídas neste fork devem observar os termos da licença e manter os créditos e avisos aplicáveis. MiroFish é desenvolvido por [666ghj/MiroFish](https://github.com/666ghj/MiroFish).
-
-Aaru é citada apenas como referência de categoria para simulação comportamental de públicos. Este projeto não é afiliado à Aaru e não reproduz seus dados, marca ou resultados.
+Consulte [avisos legais e licença](CREDITOS-E-LICENCA.md) para autoria e obrigações de distribuição.
