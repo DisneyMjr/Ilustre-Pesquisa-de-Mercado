@@ -3,7 +3,7 @@
 #define AppPublisher "Ilustre"
 
 [Setup]
-AppId={{B8A2B9A9-4A0A-4BDA-AC6A-ILUSTRE2026}}
+AppId={{B8A2B9A9-4A0A-4BDA-AC6A-202612170001}}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher={#AppPublisher}
