@@ -1,5 +1,5 @@
 #define AppName "Ilustre Pesquisa de Mercado"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 #define AppPublisher "Ilustre"
 
 [Setup]
