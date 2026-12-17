@@ -80,9 +80,10 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'A instalação das dependências falhou.' }
     }
 
-    Write-Host 'Iniciando o Ilustre. O navegador abrirá quando o serviço estiver pronto.' -ForegroundColor Green
+    Write-Host 'Iniciando o Ilustre. O navegador abrirá quando a interface e a API estiverem prontas.' -ForegroundColor Green
     $npm = Join-Path $NodeDir 'npm.cmd'
-    $server = Start-Process -FilePath $npm -ArgumentList 'run','dev' -WorkingDirectory $ProjectDir -PassThru -WindowStyle Normal
+    $serverCommand = "Set-Location -LiteralPath '$ProjectDir'; & '$npm' run dev; Write-Host 'O processo do Ilustre foi encerrado.'; Read-Host 'Pressione Enter para fechar esta janela'"
+    $server = Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList @('-NoExit','-NoProfile','-ExecutionPolicy','Bypass','-Command',$serverCommand) -WorkingDirectory $ProjectDir -PassThru -WindowStyle Normal
     $deadline = (Get-Date).AddMinutes(5)
     $opened = $false
 
@@ -91,19 +92,22 @@ try {
         try {
             $response = Invoke-WebRequest 'http://localhost:3000' -UseBasicParsing -TimeoutSec 3
             if ($response.StatusCode -ge 200 -and $response.StatusCode -lt 500) {
-                Start-Process 'http://localhost:3000'
-                $opened = $true
-                break
+                $backendResponse = Invoke-WebRequest 'http://localhost:5001/health' -UseBasicParsing -TimeoutSec 3
+                if ($backendResponse.StatusCode -eq 200 -and $backendResponse.Content -match 'Ilustre Backend') {
+                    Start-Process 'http://localhost:3000'
+                    $opened = $true
+                    break
+                }
             }
         } catch {}
     }
 
     if (-not $opened) {
         if ($server.HasExited) { throw 'O servidor encerrou antes de iniciar. Confira a janela do servidor para ver o erro.' }
-        throw 'O Ilustre não respondeu em http://localhost:3000 depois de 5 minutos.'
+        throw 'A interface e a API do Ilustre não ficaram prontas em 5 minutos. A janela do servidor continua aberta para mostrar o erro.'
     }
 
-    Write-Host 'Ilustre aberto em http://localhost:3000. Deixe a janela do servidor aberta enquanto usa o sistema.' -ForegroundColor Green
+    Write-Host 'Ilustre aberto. Deixe a janela do servidor aberta enquanto usa o sistema.' -ForegroundColor Green
     Wait-Process -Id $server.Id
 }
 catch {
